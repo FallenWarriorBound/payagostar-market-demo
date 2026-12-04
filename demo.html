@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پایاگستر مارکت | مقایسه قیمت مصالح ساختمانی</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+    * { font-family: 'Vazirmatn', system-ui, sans-serif; }
+    body { background: #f8fafc; }
+    .gradient-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0d9488 100%);
+    }
+    .card-hover { transition: transform .18s ease, box-shadow .18s ease; }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.12); }
+    .pulse-dot { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+    .stat-num { font-variant-numeric: tabular-nums; direction: ltr; display: inline-block; }
+    input, textarea, select { font-family: 'Vazirmatn', system-ui, sans-serif; }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50:'#f0fdfa',100:'#ccfbf1',200:'#99f6e4',300:'#5eead4',400:'#2dd4bf',500:'#14b8a6',600:'#0d9488',700:'#0f766e',800:'#115e59',900:'#134e4a',950:'#042f2e' },
+            brand: { 50:'#f8fafc',100:'#f1f5f9',200:'#e2e8f0',300:'#cbd5e1',400:'#94a3b8',500:'#64748b',600:'#475569',700:'#334155',800:'#1e293b',900:'#0f172a',950:'#020617' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="text-brand-800 antialiased">
+
+  <!-- NAV -->
+  <nav class="bg-white/90 backdrop-blur-md border-b border-primary-100 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-primary-600 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow">پ</div>
+        <span class="font-bold text-lg text-brand-900">پایاگستر مارکت</span>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm text-brand-600">
+        <a href="#products" class="hover:text-primary-600 transition">محصولات</a>
+        <a href="#compare" class="hover:text-primary-600 transition">مقایسه قیمت</a>
+        <a href="#rfq" class="hover:text-primary-600 transition">ارسال استعلام</a>
+        <a href="#about" class="hover:text-primary-600 transition">درباره ما</a>
+      </div>
+      <button class="bg-primary-600 hover:bg-primary-700 text-white text-sm px-4 py-2 rounded-lg transition">ورود / ثبت‌نام</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="gradient-hero text-white py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur rounded-full px-4 py-1.5 text-sm mb-6">
+        <span class="pulse-dot w-2 h-2 bg-emerald-400 rounded-full inline-block"></span>
+        به‌روزرسانی روزانه قیمت‌ها — ساعت ۹ صبح
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mb-4">
+        مقایسه هوشمند قیمت<br/><span class="text-primary-300">مصالح ساختمانی</span>
+      </h1>
+      <p class="text-brand-300 text-base md:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+        پایاگستر مارکت، پلتفرم استعلام و مقایسه قیمت سیمان، فولاد، آجر و مصالح دیگر از معتبرترین تأمین‌کنندگان ایران. هر روز تازه می‌شود.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="#products" class="bg-primary-500 hover:bg-primary-400 text-white font-semibold px-6 py-3 rounded-xl transition shadow-lg shadow-primary-500/25">مشاهده محصولات</a>
+        <a href="#rfq" class="bg-white/10 hover:bg-white/20 backdrop-blur text-white font-semibold px-6 py-3 rounded-xl transition border border-white/20">ارسال استعلام رایگان</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS BAR -->
+  <section class="bg-white border-b border-primary-100">
+    <div class="max-w-6xl mx-auto px-4 py-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+      <div><div class="text-2xl font-extrabold text-primary-600 stat-num">۳۲۰+</div><div class="text-xs text-brand-500 mt-0.5">کالای قیمت‌دار</div></div>
+      <div><div class="text-2xl font-extrabold text-primary-600 stat-num">۵۰+</div><div class="text-xs text-brand-500 mt-0.5">تأمین‌کننده فعال</div></div>
+      <div><div class="text-2xl font-extrabold text-primary-600 stat-num">روزانه</div><div class="text-xs text-brand-500 mt-0.5">به‌روزرسانی قیمت</div></div>
+      <div><div class="text-2xl font-extrabold text-primary-600 stat-num">رایگان</div><div class="text-xs text-brand-500 mt-0.5">استعلام و مقایسه</div></div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="py-10 bg-brand-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-xl font-bold mb-5 text-brand-900">دسته‌بندی مصالح</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+        <a href="#" class="bg-white rounded-xl p-4 text-center card-hover border border-primary-50 shadow-sm">
+          <div class="text-2xl mb-1">🏗️</div><div class="text-xs font-semibold text-brand-700">سیمان و بتن</div>
+        </a>
+        <a href="#" class="bg-white rounded-xl p-4 text-center card-hover border border-primary-50 shadow-sm">
+          <div class="text-2xl mb-1">🔩</div><div class="text-xs font-semibold text-brand-700">فولاد و آهن</div>
+        </a>
+        <a href="#" class="bg-white rounded-xl p-4 text-center card-hover border border-primary-50 shadow-sm">
+          <div class="text-2xl mb-1">🧱</div><div class="text-xs font-semibold text-brand-700">آجر و بلوک</div>
+        </a>
+        <a href="#" class="bg-white rounded-xl p-4 text-center card-hover border border-primary-50 shadow-sm">
+          <div class="text-2xl mb-1">🪨</div><div class="text-xs font-semibold text-brand-700">شن و ماسه</div>
+        </a>
+        <a href="#" class="bg-white rounded-xl p-4 text-center card-hover border border-primary-50 shadow-sm">
+          <div class="text-2xl mb-1">🎨</div><div class="text-xs font-semibold text-brand-700">رنگ و پوشش</div>
+        </a>
+        <a href="#" class="bg-white rounded-xl p-4 text-center card-hover border border-primary-50 shadow-sm">
+          <div class="text-2xl mb-1">🔌</div><div class="text-xs font-semibold text-brand-700">تأسیسات</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS TABLE -->
+  <section id="products" class="py-12">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-bold text-brand-900">جدول مقایسه قیمت</h2>
+        <div class="flex items-center gap-2 text-xs text-brand-500">
+          <span class="pulse-dot w-1.5 h-1.5 bg-emerald-500 rounded-full inline-block"></span>
+          آخرین بروزرسانی: امروز ۰۹:۰۰
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-primary-100 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-primary-50 text-right text-primary-800 border-b border-primary-100">
+                <th class="px-4 py-3 font-semibold">ردیف</th>
+                <th class="px-4 py-3 font-semibold">محصول</th>
+                <th class="px-4 py-3 font-semibold">واحد</th>
+                <th class="px-4 py-3 font-semibold text-left">پیشتاز مصالح</th>
+                <th class="px-4 py-3 font-semibold text-left">آهن آنلاین</th>
+                <th class="px-4 py-3 font-semibold text-left">هایپر سبز</th>
+                <th class="px-4 py-3 font-semibold">وضعیت</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-primary-50">
+              <tr class="hover:bg-brand-50/50 transition">
+                <td class="px-4 py-3 text-brand-400">۱</td>
+                <td class="px-4 py-3 font-medium">سیمان پاکتی افشار</td>
+                <td class="px-4 py-3 text-brand-500">پکی ۵۰ کیلو</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">۸۵,۰۰۰</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">۸۷,۲۰۰</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">۸۴,۵۰۰</td>
+                <td class="px-4 py-3"><span class="bg-emerald-50 text-emerald-700 text-xs px-2 py-0.5 rounded-full">کاهشی ۲٪</span></td>
+              </tr>
+              <tr class="hover:bg-brand-50/50 transition">
+                <td class="px-4 py-3 text-brand-400">۲</td>
+                <td class="px-4 py-3 font-medium">میله میلگرد ۱۴</td>
+                <td class="px-4 py-3 text-brand-500">تنی</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">—</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">۲۸,۵۰۰,۰۰۰</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">۲۸,۲۰۰,۰۰۰</td>
+                <td class="px-4 py-3"><span class="bg-amber-50 text-amber-700 text-xs px-2 py-0.5 rounded-full">در دسترس نیست</span></td>
+              </tr>
+              <tr class="hover:bg-brand-50/50 transition">
+                <td class="px-4 py-3 text-brand-400">۳</td>
+                <td class="px-4 py-3 font-medium">آجر قرمز سرمیم</td>
+                <td class="px-4 py-3 text-brand-500">متری</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">۱۸۵,۰۰۰</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">۱۸۲,۰۰۰</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">۱۸۸,۰۰۰</td>
+                <td class="px-4 py-3"><span class="bg-emerald-50 text-emerald-700 text-xs px-2 py-0.5 rounded-full">ثابت</span></td>
+              </tr>
+              <tr class="hover:bg-brand-50/50 transition">
+                <td class="px-4 py-3 text-brand-400">۴</td>
+                <td class="px-4 py-3 font-medium">بلوک سفالی ۲۰ سانت</td>
+                <td class="px-4 py-3 text-brand-500">متر مکعب</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">۴۸۰,۰۰۰</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">۴۷۵,۰۰۰</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">۴۸۵,۰۰۰</td>
+                <td class="px-4 py-3"><span class="bg-emerald-50 text-emerald-700 text-xs px-2 py-0.5 rounded-full">افزایشی ۱٪</span></td>
+              </tr>
+              <tr class="hover:bg-brand-50/50 transition">
+                <td class="px-4 py-3 text-brand-400">۵</td>
+                <td class="px-4 py-3 font-medium">شن و ماسه دورو</td>
+                <td class="px-4 py-3 text-brand-500">متری مکعب</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">۱۴۰,۰۰۰</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">۱۳۵,۰۰۰</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">۱۴۲,۰۰۰</td>
+                <td class="px-4 py-3"><span class="bg-emerald-50 text-emerald-700 text-xs px-2 py-0.5 rounded-full">ثابت</span></td>
+              </tr>
+              <tr class="hover:bg-brand-50/50 transition">
+                <td class="px-4 py-3 text-brand-400">۶</td>
+                <td class="px-4 py-3 font-medium">گچ سفید برج</td>
+                <td class="px-4 py-3 text-brand-500">پکی ۵۰ کیلو</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">۶۸,۰۰۰</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">۶۶,۵۰۰</td>
+                <td class="px-4 py-3 text-left font-semibold text-primary-700">—</td>
+                <td class="px-4 py-3"><span class="bg-blue-50 text-blue-700 text-xs px-2 py-0.5 rounded-full">۲ منبع</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-4 py-3 bg-brand-50 text-xs text-brand-500 flex items-center justify-between">
+          <span>نمایش ۱ تا ۶ از ۳۲۰ محصول</span>
+          <div class="flex gap-1">
+            <button class="px-2.5 py-1 bg-white border rounded hover:bg-primary-50 text-xs">قبلی</button>
+            <button class="px-2.5 py-1 bg-primary-600 text-white border border-primary-600 rounded text-xs">۱</button>
+            <button class="px-2.5 py-1 bg-white border rounded hover:bg-primary-50 text-xs">۲</button>
+            <button class="px-2.5 py-1 bg-white border rounded hover:bg-primary-50 text-xs">۳</button>
+            <button class="px-2.5 py-1 bg-white border rounded hover:bg-primary-50 text-xs">بعدی</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT DETAIL CARD (example) -->
+  <section id="compare" class="py-10 bg-brand-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-xl font-bold mb-6 text-brand-900">نمونه جزئیات محصول</h2>
+      <div class="bg-white rounded-2xl shadow-sm border border-primary-100 p-6">
+        <div class="flex flex-col md:flex-row gap-6">
+          <div class="w-full md:w-64 h-40 bg-primary-50 rounded-xl flex items-center justify-center text-6xl border border-primary-100">🏗️</div>
+          <div class="flex-1">
+            <div class="flex items-start justify-between mb-2">
+              <div>
+                <h3 class="text-lg font-bold text-brand-900">سیمان پاکتی افشار - سری ۴۲.۵</h3>
+                <p class="text-sm text-brand-500 mt-0.5">سیمان پوزوانی، مناسب ساخت‌وساز مسکونی و تجاری</p>
+              </div>
+              <span class="bg-emerald-100 text-emerald-700 text-xs font-semibold px-2 py-1 rounded-lg">موجود در ۲ فروشگاه</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3 mt-4">
+              <div class="bg-primary-50 rounded-xl p-3 text-center">
+                <div class="text-xs text-brand-500 mb-0.5">کمترین قیمت</div>
+                <div class="text-lg font-extrabold text-primary-700">۸۴,۵۰۰</div>
+                <div class="text-xs text-brand-400">هیپر سبز</div>
+              </div>
+              <div class="bg-brand-50 rounded-xl p-3 text-center">
+                <div class="text-xs text-brand-500 mb-0.5">بیشترین قیمت</div>
+                <div class="text-lg font-extrabold text-brand-700">۸۷,۲۰۰</div>
+                <div class="text-xs text-brand-400">آهن آنلاین</div>
+              </div>
+              <div class="bg-primary-50 rounded-xl p-3 text-center">
+                <div class="text-xs text-brand-500 mb-0.5">میانگین بازار</div>
+                <div class="text-lg font-extrabold text-primary-600">۸۵,۵۶۷</div>
+                <div class="text-xs text-brand-400">تومان / پکی</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-primary-50 flex flex-wrap gap-2">
+          <span class="text-xs bg-primary-50 text-primary-700 px-2 py-1 rounded-full">آخرین تغییر: ۲ روز پیش</span>
+          <span class="text-xs bg-amber-50 text-amber-700 px-2 py-1 rounded-full">منبع: PishtazMasaleh</span>
+          <span class="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded-full">منبع: AhanOnline</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RFQ SECTION -->
+  <section id="rfq" class="py-12">
+    <div class="max-w-3xl mx-auto px-4">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl font-extrabold text-brand-900 mb-2">ارسال استعلام قیمت</h2>
+        <p class="text-sm text-brand-500">لیست مصالح مورد نیاز خود را وارد کنید — پیشنهاد قیمت از سوی تأمین‌کنندگان ارسال می‌شود.</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-primary-100 p-6">
+        <form onsubmit="event.preventDefault();alert('استعلام شما ثبت شد! پس از بررسی، تأمین‌کنندگان پیشنهاد قیمت خود را ارسال خواهند کرد.');">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-sm font-medium text-brand-700 mb-1">نام و نام خانوادگی *</label>
+              <input required type="text" placeholder="مثال: علی محمدی" class="w-full border border-primary-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"/>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-brand-700 mb-1">شماره تماس *</label>
+              <input required type="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" class="w-full border border-primary-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 text-left" dir="ltr"/>
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-brand-700 mb-1">عنوان استعلام *</label>
+            <input required type="text" placeholder="مثال: سیمان مورد نیاز پروژه مسکونی" class="w-full border border-primary-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"/>
+          </div>
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-brand-700 mb-1">لیست مصالح (هر خط یک قلم)</label>
+            <textarea rows="5" placeholder="سیمان افشار پکی ۵۰ کیلو — ۲۰۰ عدد&#10;میله میلگرد ۱۴ — ۵ تن&#10;آجر سرمیم — ۱۰۰۰۰ عدد" class="w-full border border-primary-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"></textarea>
+          </div>
+          <div class="mb-5">
+            <label class="block text-sm font-medium text-brand-700 mb-1">توضیحات تکمیلی</label>
+            <textarea rows="3" placeholder="آدرس پروژه، زمان تحویل مورد نظر،..." class="w-full border border-primary-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 rounded-xl transition">ارسال استعلام</button>
+          <p class="text-xs text-brand-400 mt-3 text-center">با ارسال فرم، با قوانین و مقررات سایت موافقت می‌کنید.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="py-12 bg-primary-600 text-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-xl font-bold mb-8 text-center">چگونه کار می‌کند؟</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white/10 backdrop-blur rounded-2xl p-5 text-center">
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-3">۱</div>
+          <h3 class="font-bold mb-1">جستجو و انتخاب</h3>
+          <p class="text-sm text-primary-100">مصالح مورد نیاز را از لیست دسته‌بندی یا جستجوی هوشمند پیدا کنید.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-2xl p-5 text-center">
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-3">۲</div>
+          <h3 class="font-bold mb-1">مقایسه قیمت</h3>
+          <p class="text-sm text-primary-100">قیمت‌های به‌روز ۳ تامین‌کننده برتر را در کنار هم ببینید و بهترین گزینه را انتخاب کنید.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-2xl p-5 text-center">
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-3">۳</div>
+          <h3 class="font-bold mb-1">ارسال استعلام</h3>
+          <p class="text-sm text-primary-100">با یک کلیک درخواست قیمت بگیرید و پیشنهادات فروشندگان را دریافت کنید.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-12 bg-brand-50">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-xl font-bold text-brand-900 mb-3">درباره پایاگستر مارکت</h2>
+      <p class="text-sm text-brand-600 leading-relaxed mb-6">
+        پایاگستر آریا هوشمند (PayaGostar Aria Hooshmand) مجموعه‌ای است که با هدف شفاف‌سازی بازار مصالح ساختمانی و کاهش هزینه‌های خرید برای سازندگان، پیمانکاران و مصرف‌کنندگان ایرانی فعالیت می‌کند.
+        اطلاعات قیمت‌ها هر روز ساعت ۰۹:۰۰ تهران به‌روزرسانی شده و از منابع معتبر مانند پیشتاز مصالح، آهن آنلاین و هایپر سبز استخراج می‌شود.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 text-xs text-brand-500">
+        <span class="bg-white px-3 py-1.5 rounded-full border">🇮🇷 پشتیبانی کامل فارسی و راست‌چین</span>
+        <span class="bg-white px-3 py-1.5 rounded-full border">📅 تقویم جلالی</span>
+        <span class="bg-white px-3 py-1.5 rounded-full border">💰 مقایسه رایگان</span>
+        <span class="bg-white px-3 py-1.5 rounded-full border">🔒 امن و قابل اعتماد</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-900 text-brand-400 text-xs py-8">
+    <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div>
+        <div class="flex items-center gap-2 mb-3 text-white">
+          <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center font-bold">پ</div>
+          <span class="font-bold">پایاگستر مارکت</span>
+        </div>
+        <p class="leading-relaxed">پلتفرم استعلام و مقایسه قیمت مصالح ساختمانی — ساخته‌شده در ایران ❤️</p>
+      </div>
+      <div>
+        <div class="font-semibold text-white mb-2">دسترسی سریع</div>
+        <ul class="space-y-1">
+          <li><a href="#products" class="hover:text-primary-300">فهرست محصولات</a></li>
+          <li><a href="#compare" class="hover:text-primary-300">مقایسه قیمت</a></li>
+          <li><a href="#rfq" class="hover:text-primary-300">ارسال استعلام</a></li>
+          <li><a href="#about" class="hover:text-primary-300">درباره ما</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold text-white mb-2">تماس</div>
+        <ul class="space-y-1">
+          <li>📍 تهران، خیابان ولیعصر</li>
+          <li>📞 ۰۲۱-XXXXXXX</li>
+          <li>✉️ info@payagostar.ir</li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 mt-6 pt-4 border-t border-brand-800 text-center text-brand-500">
+      © ۱۴۰۵ پایاگستر آریا هوشمند — تمامی حقوق محفوظ است.
+    </div>
+  </footer>
+
+</body>
+</html>
